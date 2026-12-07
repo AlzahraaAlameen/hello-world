@@ -25,3 +25,12 @@ npm run dev
 - `lib/markup.ts` و `app/globals.css`: الشاشات والتنسيق، منقولة حرفيًا من المرجع.
 - `lib/app.ts`: سلوك الواجهة والحفظ في `localStorage`.
 - `app/api/suggest-domain` و `app/api/suggest-pattern`: مسارا الذكاء الاصطناعي في الخادم. المفتاح لا يصل للمتصفح.
+
+## اختبارات القبول
+
+والتطبيق شغّال على المنفذ 3000 (يحتاج `playwright` مثبّت):
+
+```bash
+node tests/e2e.js          # بدون الذكاء الاصطناعي: ٢، ٣، ٥، ٦، ٧
+AI=1 node tests/e2e.js     # مع المفتاح: يضيف ١، ٤، ٨
+```
