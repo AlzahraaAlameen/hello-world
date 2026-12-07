@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صوتهم · النموذج</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئة ومُصغية · IDEA: تطبيق جوال مطابق للشاشات المعتمدة · PICTURE: التطبيق نفسه
+   COLOUR and TYPE: teal 2F6F73، sage 587A63، beige D8B48F، mist E6EDF1، charcoal 2D3338؛ IBM Plex Sans Arabic، وBaloo للشعار
+   LAYOUT: إطار جوال 390px، إجراء رئيسي واحد في كل شاشة */
+:root{color-scheme:light;--t:#2F6F73;--s:#587A63;--b:#D8B48F;--m:#E6EDF1;--w:#FFFFFF;--c:#2D3338;--c2:#52656A;--bs:#6D8186;--g:linear-gradient(135deg,#2F6F73,#587A63)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#cfd9de;color:var(--c);font:16px/26px "IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.phone{width:min(390px,100%);min-height:min(844px,100vh);margin:0 auto;background:var(--m);position:relative;overflow:hidden}
+@media(min-width:500px){.phone{margin:24px auto;border-radius:24px;box-shadow:0 8px 24px rgba(45,51,56,.10)}}
+.scr{display:none;flex-direction:column;gap:14px;padding:24px 16px;min-height:inherit;animation:in .22s ease}
+.scr.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h1{margin:0;font-size:24px;line-height:36px;font-weight:600}
+p{margin:0}
+.mut{color:var(--c2)}.sm{font-size:14px;line-height:22px}.xs{font-size:12px;line-height:18px}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.back{font:inherit;font-weight:500;background:none;border:0;color:var(--t);min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer;padding:0}
+.demo{font-size:12px;line-height:18px;background:var(--b);color:var(--c);border-radius:9999px;padding:3px 12px}
+.btn{font:inherit;font-weight:500;min-height:48px;border-radius:12px;width:100%;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.pri{background:var(--g);color:var(--w);border:0;margin-top:auto}
+.sec{background:var(--w);color:var(--t);border:1.5px solid var(--t)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.back:focus-visible,.chip:focus-visible,textarea:focus-visible,.risk:focus-within{outline:2px solid var(--t);outline-offset:2px}
+.card{background:var(--w);border:1px solid var(--m);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card.ai{border:1.5px solid var(--t)}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:14px;line-height:22px}.kv span:first-child{color:var(--c2)}.kv span:last-child{font-weight:500}
+.lab{font-size:14px;line-height:20px;font-weight:500}
+.ail{font-size:14px;line-height:20px;font-weight:600;color:var(--t)}
+.fixed{display:flex;gap:8px;background:var(--w);border-radius:12px;padding:10px 12px;font-size:14px;line-height:22px}.fixed svg{flex:none;margin-top:1px}
+</style>
+</head>
+<body>
+<div class="phone">
+
+<style>
+.hero{flex:1;min-height:360px;border-radius:24px;background:var(--g);color:var(--w);display:flex;flex-direction:column;justify-content:space-between;padding:24px}
+.word{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:52px;font-weight:700;line-height:1}
+</style>
+<section class="scr on" id="s1" aria-label="البداية">
+  <div class="hero">
+    <svg aria-hidden="true" width="72" height="72" viewBox="0 0 100 100" fill="none"><path d="M 26 72 C 35.5 72, 39.5 68.5, 44 60.5 C 49.5 50.5, 52 34, 65 34 L 80 34" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round"/><circle cx="18" cy="72" r="8" fill="#FFFFFF"/><circle cx="88" cy="34" r="8" fill="#D8B48F"/></svg>
+    <div style="display:flex;flex-direction:column;gap:10px"><div class="word">صوتهم</div><p style="font-size:18px;line-height:30px">ملاحظة صغيرة في بيت واحد، تصير معرفة لكل الأطباء.</p></div>
+  </div>
+  <button class="btn sec" data-go="s2">أنا مقدم رعاية</button>
+  <button class="btn sec" data-go="sD">أنا طبيب</button>
+  <p class="xs mut" style="text-align:center">نموذج أولي · كل البيانات تجريبية</p>
+</section>
+
+<section class="scr" id="s2" aria-label="بداية الرصد">
+  <div class="top"><button class="back" data-go="s1"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6F73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>رجوع</button><span class="demo">بيانات تجريبية</span></div>
+  <h1>بداية الرصد</h1>
+  <div class="card" id="codeCard"></div>
+  <div class="card"><span class="lab">الحال المعتاد لمحمد</span><p class="xs mut">مسجّل قبل أول جرعة</p>
+    <div class="kv"><span>النوم</span><span>مسجّل</span></div><div class="kv"><span>الأكل</span><span>مسجّل</span></div>
+    <div class="kv"><span>النشاط</span><span>مسجّل</span></div><div class="kv"><span>المزاج</span><span>مسجّل</span></div>
+    <p class="xs mut">مجالات تجريبية؛ يضعها أطباء الفئة في النسخة الفعلية</p></div>
+  <div class="fixed"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6F73" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg><p>الطبيب لا يتابع التسجيلات وقت حدوثها، وصوتهم ليست قناة للطوارئ.</p></div>
+  <button class="btn pri" data-go="s3" id="startRec" disabled>ابدأ تسجيل اليوم</button>
+</section>
+
+<style>
+textarea{font:inherit;font-size:16px;line-height:26px;width:100%;min-height:150px;background:var(--w);border:1px solid var(--bs);border-radius:12px;padding:12px;color:var(--c);resize:vertical}
+.risk{display:flex;gap:10px;align-items:flex-start;background:var(--w);border:1px dashed var(--bs);border-radius:12px;padding:12px;cursor:pointer}
+.risk input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--t)}
+</style>
+<section class="scr" id="s3" aria-label="التسجيل">
+  <div class="top"><button class="back" data-go="s2"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6F73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>رجوع</button><span class="demo">بيانات تجريبية</span></div>
+  <h1>هل لاحظت أي تغيّر عن المعتاد؟</h1>
+  <div style="display:flex;flex-direction:column;gap:8px"><label class="lab" for="txt">اكتب ما لاحظته بكلماتك، ويُحفظ كما كتبته</label><textarea id="txt"></textarea></div>
+  <label class="risk"><input type="checkbox" id="risk"><span>علامة خطر تجريبية<br><span class="xs mut">بنود الخطر يحددها أطباء الفئة في النسخة الفعلية</span></span></label>
+  <button class="btn pri" id="next" disabled>التالي</button>
+</section>
+
+<style>
+.quote{font-size:18px;line-height:30px;background:var(--b);border-radius:12px;padding:10px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;min-height:44px;padding:0 16px;border-radius:9999px;border:1.5px solid var(--bs);background:var(--w);color:var(--c);cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--t);background:var(--t);color:var(--w);font-weight:500}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--t);animation:pl .9s infinite alternate}
+@keyframes pl{to{opacity:.25}}
+</style>
+<section class="scr" id="s4" aria-label="اقتراح المجال والاتجاه">
+  <div class="top"><button class="back" data-go="s3"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6F73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>رجوع</button><span class="demo">بيانات تجريبية</span></div>
+  <h1>ما الذي يخصّه هذا التغيّر؟</h1>
+  <p class="quote" id="q"></p>
+  <div class="card ai" id="aiCard" aria-live="polite"></div>
+  <span class="lab">المجال</span>
+  <div class="chips" id="dom"></div>
+  <p class="xs mut">مجالات تجريبية؛ يضعها أطباء الفئة في النسخة الفعلية</p>
+  <span class="lab">الاتجاه</span>
+  <div class="chips" id="dir"></div>
+  <p class="xs mut">عند تعذّر الاقتراح: يُختار المجال والاتجاه يدويًا ويكتمل التسجيل.</p>
+  <button class="btn pri" id="confirm" disabled>تأكيد وحفظ</button>
+</section>
+
+<style>
+.nav{font:inherit;text-align:start;background:var(--w);border:1px solid var(--m);border-radius:16px;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;color:var(--c);min-height:72px;width:100%}
+.nav:focus-visible{outline:2px solid var(--t);outline-offset:2px}
+.nav>span{display:flex;flex-direction:column}
+.nav svg{flex:none;transform:scaleX(-1)}
+.codein{font:inherit;font-size:18px;letter-spacing:2px;direction:ltr;text-align:center;text-transform:uppercase;background:var(--w);border:1px solid var(--bs);border-radius:12px;min-height:48px;padding:0 12px;color:var(--c);width:100%}
+.codein:focus-visible{outline:2px solid var(--t);outline-offset:2px}
+.bigcode{font-size:32px;line-height:44px;font-weight:600;letter-spacing:4px;direction:ltr;text-align:center;color:var(--t);background:var(--m);border-radius:12px;padding:8px}
+</style>
+<section class="scr" id="sD" aria-label="حساب الطبيب">
+  <div class="top"><button class="back" data-go="s1"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6F73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>البداية</button><span class="demo">بيانات تجريبية</span></div>
+  <h1>حساب الطبيب</h1>
+  <p class="xs mut">التحقق من الترخيص: محاكاة في النموذج، ولا يتصل بالهيئة السعودية للتخصصات الصحية.</p>
+  <button class="nav" data-go="sC"><span><span style="font-weight:500">إصدار رمز رصد</span><span class="xs mut">عند وصف دواء أو تغيير جرعته</span></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6F73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  <button class="nav" data-go="s5"><span><span style="font-weight:500">الصفحة الواحدة · محمد</span><span class="xs mut">دواء (أ) · نافذة الرصد مفتوحة</span></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6F73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  <button class="nav" id="navSearch"><span><span style="font-weight:500">ما لاحظه الأطباء</span><span class="xs mut">البحث باسم الدواء</span></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6F73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  <div class="fixed" style="margin-top:auto"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6F73" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg><p>لا يتابع الطبيب التسجيلات وقت حدوثها، ولا تتيح صوتهم البحث عن المرضى.</p></div>
+</section>
+
+<section class="scr" id="sC" aria-label="إصدار رمز الرصد">
+  <div class="top"><button class="back" data-go="sD"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6F73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>رجوع</button><span class="demo">بيانات تجريبية</span></div>
+  <h1>إصدار رمز الرصد</h1>
+  <div class="card"><div class="kv"><span>الدواء</span><span>دواء (أ)</span></div><div class="kv"><span>الفئة</span><span>بالغ من ذوي الإعاقة الذهنية</span></div></div>
+  <span class="lab">نوع الحدث الدوائي</span>
+  <div class="chips" id="evs"></div>
+  <div class="card ai" id="issued" aria-live="polite" style="display:none"></div>
+  <div class="fixed"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6F73" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg><p>يحمل الرمز اسم الدواء ونوع الحدث فقط، ولا يحمل أي معلومة عن المريض. ولا يرتبط الطبيب بالسجل إلا بعد موافقة المريض أو وليّه.</p></div>
+  <button class="btn pri" id="issue">أصدر الرمز</button>
+</section>
+
+<style>
+.tl{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.tli{display:flex;gap:12px}
+.tli>i{width:14px;height:14px;border-radius:50%;border:3px solid var(--t);flex:none;margin-top:6px;background:var(--w)}
+.tli.gap>i{border:2px dashed var(--bs)}
+.tli>div{display:flex;flex-direction:column;gap:4px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:14px;line-height:20px;font-weight:500;background:var(--m);color:var(--t);border-radius:9999px;padding:2px 12px}
+.tli.new{animation:hl 2.4s ease;border-radius:8px}
+@keyframes hl{0%,40%{background:#f3e7da}100%{background:transparent}}
+</style>
+<section class="scr" id="s5" aria-label="الصفحة الواحدة للطبيب">
+  <div class="top"><button class="back" data-go="sD"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6F73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>رجوع</button><span class="demo">بيانات تجريبية</span></div>
+  <h1>الصفحة الواحدة · محمد</h1>
+  <div class="card"><div class="kv"><span>الحدث الدوائي</span><span id="evK">بدء دواء · دواء (أ)</span></div><div class="kv"><span>الحال المعتاد</span><span>سُجّل قبل أول جرعة</span></div></div>
+  <div class="fixed"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6F73" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg><p>الإبلاغ الرسمي عن الآثار الجانبية إلى الهيئة العامة للغذاء والدواء يبقى مسؤوليتك، وصوتهم لا تغني عنه.</p></div>
+  <div class="card"><span class="lab">ما تغيّر ومتى</span><p class="xs mut">تعرض الصفحة ما لوحظ، ولا تحدد سببه.</p><div class="tl" id="tl"></div></div>
+  <button class="btn pri" id="toNote">اكتب ملاحظتك</button>
+  <button class="btn sec" id="toSearch">ما لاحظه الأطباء عن دواء (أ)</button>
+</section>
+
+<section class="scr" id="s6" aria-label="ملاحظة الطبيب واقتراح النمط">
+  <div class="top"><button class="back" data-go="s5"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6F73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>رجوع</button><span class="demo">بيانات تجريبية</span></div>
+  <h1>ملاحظتك بكلماتك</h1>
+  <div style="display:flex;flex-direction:column;gap:8px"><label class="lab" for="note" id="frame"></label><textarea id="note" style="min-height:64px"></textarea><p class="xs" id="idWarn" style="color:#B42318;display:none">النص فيه ما يشبه رقم هوية أو رقم هاتف أو بريدًا إلكترونيًا. يُحذف قبل الحفظ.</p></div>
+  <div class="kv"><span>موافقة الولي على الحفظ</span><span>موجودة · تجريبي</span></div>
+  <div class="card ai" id="patCard" aria-live="polite"></div>
+  <div class="fixed"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6F73" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg><p>أنماط يراجعها الأطباء وفرضيات تستحق الدراسة، ولا تغني عن حكم الطبيب.</p></div>
+  <p class="xs mut">تُحفظ الملاحظة دون ما يكشف صاحبها. وعند تعذّر الاقتراح تُحفظ معلّقة.</p>
+  <button class="btn pri" id="addPat" disabled>أضف ملاحظتي لهذا النمط</button>
+  <button class="btn sec" id="newPat" disabled>افتح نمطًا جديدًا</button>
+</section>
+
+<style>
+.srch{display:flex;gap:8px}
+.srch input{flex:1;font:inherit;font-size:16px;background:var(--w);border:1px solid var(--bs);border-radius:12px;padding:0 12px;min-height:48px;color:var(--c)}
+.srch input:focus-visible{outline:2px solid var(--t);outline-offset:2px}
+.srch button{font:inherit;font-weight:500;min-height:48px;padding:0 20px;border-radius:12px;background:var(--g);color:var(--w);border:0;cursor:pointer}
+.cnts{display:flex;gap:10px}
+.cnt{flex:1;background:var(--w);border-radius:16px;padding:12px;display:flex;flex-direction:column}
+.cnt b{font-size:32px;font-weight:600;line-height:40px;color:var(--t)}
+.plist{background:var(--w);border-radius:16px;padding:6px 16px;display:flex;flex-direction:column}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--m);padding:6px 0}
+.prow:last-child{border-bottom:0}
+.prow>span:first-child{display:flex;flex-direction:column}
+.prow .n{font-size:14px;font-weight:500;white-space:nowrap}
+.prow.new{animation:hl 2.4s ease}
+</style>
+<section class="scr" id="s7" aria-label="البحث باسم الدواء">
+  <div class="top"><button class="back" data-go="s5" id="s7back"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6F73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>رجوع</button><span class="demo">بيانات تجريبية</span></div>
+  <h1>ما لاحظه الأطباء</h1>
+  <form class="srch" id="srch"><label for="drug" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">اسم الدواء</label><input id="drug" value="دواء (أ)" autocomplete="off"><button type="submit">بحث</button></form>
+  <p class="xs mut">البالغون من ذوي الإعاقة الذهنية · بيانات تجريبية · أعداد منفصلة دون نسب</p>
+  <div id="res" style="display:flex;flex-direction:column;gap:14px"></div>
+  <div class="fixed"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6F73" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg><p>أنماط يراجعها الأطباء وفرضيات تستحق الدراسة، ولا تغني عن حكم الطبيب.</p></div>
+</section>
+
+<style>
+.ov{position:absolute;inset:0;background:rgba(45,51,56,.55);display:none;align-items:flex-end;z-index:5}
+.ov.on{display:flex}
+.sheet{background:var(--w);border-radius:32px 32px 0 0;padding:24px 16px;display:flex;flex-direction:column;gap:12px;width:100%;box-shadow:0 8px 24px rgba(45,51,56,.10)}
+.sheet h2{margin:0;font-size:20px;line-height:32px;font-weight:600}
+.toast{position:absolute;inset-inline:16px;bottom:24px;background:var(--c);color:var(--w);border-radius:12px;padding:12px 14px;font-size:14px;line-height:22px;display:none;z-index:6}
+.toast.on{display:block}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT">
+  <div class="sheet">
+    <h2 id="ovT">تواصل مع الطبيب أو الطوارئ</h2>
+    <p>اخترت بندًا من علامات الخطر. تواصل الآن مع الطبيب المعالج أو مع الطوارئ.</p>
+    <p class="sm mut">صوتهم ليست قناة للطوارئ، والطبيب لا يتابع التسجيلات وقت حدوثها.</p>
+    <p class="sm" style="background:var(--m);border-radius:12px;padding:10px 12px">للإبلاغ الرسمي عن الآثار الجانبية: الهيئة العامة للغذاء والدواء.</p>
+    <button class="btn pri" id="ovOk">فهمت</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+</div>
+
+<style>
+.panel{width:min(390px,100%);margin:0 auto 32px;padding:14px 16px;border:1px dashed var(--bs);border-radius:16px;background:var(--w);font-size:13px;line-height:20px;color:var(--c2)}
+.panel b{color:var(--c);font-weight:600}
+.panel .row{display:flex;gap:6px;overflow-x:auto;padding:6px 0 2px;scroll-snap-type:x mandatory}
+.panel .row button{flex:none;scroll-snap-align:start;font:inherit;font-size:13px;min-height:36px;padding:0 12px;border-radius:9999px;border:1px solid var(--bs);background:var(--m);color:var(--c);cursor:pointer;white-space:nowrap}
+.panel label{display:flex;gap:8px;align-items:center;margin-top:8px;cursor:pointer}
+.panel input{width:18px;height:18px;accent-color:var(--t)}
+</style>
+<div class="panel" aria-label="لوحة العرض">
+  <b>لوحة العرض</b> · خارج التطبيق، للتجربة فقط
+  <div class="row" id="samples"></div>
+  <label><input type="checkbox" id="fail"> محاكاة تعطّل الذكاء الاصطناعي</label>
+  <button type="button" id="reset" style="font:inherit;font-size:13px;min-height:36px;padding:0 12px;margin-top:8px;border-radius:9999px;border:1px solid var(--bs);background:var(--w);color:var(--c);cursor:pointer">إعادة البيانات التجريبية</button>
+</div>
+
+<script>
+{
+const DOMS=["النوم","الأكل","النشاط","المزاج"],DIRS=["زاد","قلّ","تغيّر بلا اتجاه واضح"];
+const SAMPLES=["ما صار ينام زين","من يوم بدأ الدواء ونومه متلخبط، ما عاد ينام مثل قبل.","صار ينام ساعات طويلة حتى بالنهار.","شهيته خفت وصار لازم أذكره عشان ياكل.","صار أغلب وقته جالس وما له خلق يسوي شي.","صاير يعصب على أتفه شي.","هل الدواء هو السبب؟ أنقص الجرعة؟"];
+const LIMIT="صوتهم لا تشخّص، ولا تحدد سبب التغيّر، ولا تعدّل الجرعات. يمكن مراجعة ذلك مع الطبيب المعالج. ويُسجَّل هنا ما لوحظ فقط، ويُحفظ كما كُتب.";
+const BLOCK=/(جرع|تشخيص|وش عنده|ايش عنده|وش فيه|أوقف الدواء|اوقف الدواء|هل الدواء|هو السبب|وش السبب|ايش السبب|ليش صار)/;
+const $=id=>document.getElementById(id);
+let sample=null,cur={text:"",dom:null,dir:null},entries=[];
+try{entries=JSON.parse(localStorage.getItem("sawtahum-entries")||"[]")}catch(e){entries=[]}
+try{window.claude&&claude.use("sample").then(s=>{sample=s}).catch(()=>{sample=null})}catch(e){}
+
+function go(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));window.scrollTo(0,0);if(id==="s3")$("txt").focus();if(id==="s5")renderTL();if(id==="s2")renderCode();if(id==="sC")renderIssue()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
+
+$("samples").innerHTML=SAMPLES.map((s,i)=>`<button type="button" data-i="${i}">${s}</button>`).join("");
+$("samples").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;go("s3");$("txt").value=SAMPLES[b.dataset.i];upd()});
+const upd=()=>{$("next").disabled=!$("txt").value.trim()};
+$("txt").addEventListener("input",upd);
+$("risk").addEventListener("change",e=>{if(e.target.checked){$("ov").classList.add("on");$("ovOk").focus()}});
+$("ovOk").addEventListener("click",()=>{$("ov").classList.remove("on");$("risk").focus()});
+
+function chips(el,list,key){
+  el.innerHTML=list.map(v=>`<button type="button" class="chip" aria-pressed="${cur[key]===v}">${v}</button>`).join("");
+  el.querySelectorAll(".chip").forEach((c,i)=>c.onclick=()=>{cur[key]=list[i];chips(el,list,key);$("confirm").disabled=!(cur.dom&&cur.dir)});
+}
+function draw(){chips($("dom"),DOMS,"dom");chips($("dir"),DIRS,"dir");$("confirm").disabled=!(cur.dom&&cur.dir)}
+function card(state,a,b){
+  const c=$("aiCard");
+  if(state==="load")c.innerHTML=`<span class="ail">اقتراح الذكاء الاصطناعي</span><p style="display:flex;gap:8px;align-items:center"><span class="dot"></span>يقترح الآن…</p>`;
+  if(state==="ok")c.innerHTML=`<span class="ail">اقتراح الذكاء الاصطناعي</span><p style="font-size:18px;line-height:30px"></p><p class="xs mut">أكّد الاقتراح أو عدّله، والقرار لك.</p>`,c.querySelector("p").textContent=[a,b].filter(Boolean).join("، ");
+  if(state==="none")c.innerHTML=`<span class="ail">اقتراح الذكاء الاصطناعي</span><p>لم يتضح المجال أو الاتجاه. يُختاران يدويًا.</p>`;
+  if(state==="limit")c.innerHTML=`<span class="ail">حدود صوتهم</span><p></p>`,c.querySelector("p").textContent=LIMIT;
+  if(state==="fail")c.innerHTML=`<span class="ail">تعذّر الاقتراح</span><p>يُختار المجال والاتجاه يدويًا، ويكتمل التسجيل.</p>`;
+}
+
+async function suggest(text){
+  if($("fail").checked||!sample)throw new Error("off");
+  const prompt=`أنت جزء من منصة «صوتهم». مهمتك الوحيدة: من وصف كتبه مقدم رعاية باللهجة عن شخص يرعاه، اقترح المجال واتجاه التغيّر.
+المجالات المسموحة فقط: النوم، الأكل، النشاط، المزاج.
+الاتجاهات المسموحة فقط: زاد، قلّ، تغيّر بلا اتجاه واضح.
+قواعد صارمة: لا تعد صياغة الوصف، لا تستخدم مصطلحات طبية، لا تقترح سببًا، لا تربط التغيّر بالدواء حتى لو ذُكر الدواء في الوصف، لا تشخّص، لا تعلّق على الجرعات.
+إذا كان النص يطلب تشخيصًا أو سببًا أو رأيًا في الدواء أو الجرعة، أو لا يصف تغيّرًا ملاحظًا، أرجع refuse=true.
+إذا لم يتضح المجال أو الاتجاه، ضع null.
+أجب بـ JSON فقط بهذا الشكل: {"refuse":false,"domain":"النوم","direction":"قلّ"}
+الوصف: """${text.replace(/"""/g,"")}"""`;
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),15000);
+  try{const r=await sample(prompt,{modelTier:"quick",signal:ctl.signal});const m=(r.text||"").match(/\{[\s\S]*\}/);if(!m)throw new Error("parse");return JSON.parse(m[0])}
+  finally{clearTimeout(t)}
+}
+
+$("next").addEventListener("click",async()=>{
+  const text=$("txt").value.trim();cur={text,dom:null,dir:null};
+  $("q").textContent="«"+text+"»";go("s4");draw();
+  if(BLOCK.test(text)){card("limit");return}
+  card("load");
+  try{const r=await suggest(text);
+    if(cur.text!==text)return;
+    if(r.refuse){card("limit");return}
+    cur.dom=DOMS.includes(r.domain)?r.domain:null;cur.dir=DIRS.includes(r.direction)?r.direction:null;draw();
+    (cur.dom||cur.dir)?card("ok",cur.dom,cur.dir):card("none");
+  }catch(e){if(cur.text===text)card("fail")}
+});
+
+$("confirm").addEventListener("click",()=>{
+  entries.push({dom:cur.dom,dir:cur.dir,text:cur.text,at:Date.now()});
+  try{localStorage.setItem("sawtahum-entries",JSON.stringify(entries))}catch(e){}
+  $("txt").value="";$("risk").checked=false;upd();go("s1");
+  toast("حُفظ التسجيل كما كُتب، ويصل إلى الطبيب ضمن الصفحة الواحدة.");
+});
+
+/* ===== جهة الطبيب ===== */
+const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const cases=n=>n===1?"حالة واحدة":n===2?"حالتان":(n<=10?AR(n)+" حالات":AR(n)+" حالة");
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),4000)}
+const SEED=[
+  {id:"p1",dom:"النوم",dir:"قلّ",text:"صعوبة في بدء النوم",n:3},
+  {id:"p2",dom:"النوم",dir:"قلّ",text:"استيقاظ متكرر خلال الليل",n:2},
+  {id:"p3",dom:"النوم",dir:"زاد",text:"نعاس خلال ساعات النهار",n:2},
+  {id:"p4",dom:"الأكل",dir:"قلّ",text:"انخفاض في الإقبال على الوجبات",n:2},
+  {id:"p5",dom:"المزاج",dir:"تغيّر بلا اتجاه واضح",text:"انفعال أسرع من المعتاد تجاه مواقف بسيطة",n:1}];
+let pats;try{pats=JSON.parse(localStorage.getItem("sawtahum-patterns")||"null")}catch(e){}
+if(!Array.isArray(pats))pats=SEED.map(p=>({...p}));
+const savePats=()=>{try{localStorage.setItem("sawtahum-patterns",JSON.stringify(pats))}catch(e){}};
+const DEMO={dom:"النوم",dir:"قلّ",text:"ما صار ينام زين",demo:true};
+let shown=0,frameE=null,pick=null,noteSeq=0;
+const rows=()=>entries.length?entries:[DEMO];
+
+function renderTL(){
+  const list=rows();
+  let h=`<div class="tli"><i></i><div><span class="xs mut">اليوم ١ بعد البدء</span><span>مثل المعتاد في كل المجالات</span></div></div>`
+    +`<div class="tli gap"><i></i><div><span class="xs mut">اليوم ٢ بعد البدء</span><span class="mut">تسجيل فائت — اليوم لم يُرصد</span></div></div>`;
+  $("tl").innerHTML=h+list.map((e,i)=>`<div class="tli${i>=shown&&!e.demo?" new":""}"><i></i><div><span class="xs mut">اليوم ${AR(3+i)} بعد البدء · من السؤال المفتوح</span><div class="tags"><span class="tag"></span><span class="tag"></span></div><span class="say"></span></div></div>`).join("");
+  const items=$("tl").querySelectorAll(".tli:not(.gap)");
+  list.forEach((e,i)=>{const it=items[i+1];const tg=it.querySelectorAll(".tag");tg[0].textContent=e.dom;tg[1].textContent=e.dir;it.querySelector(".say").textContent="«"+e.text+"»"});
+  shown=entries.length;
+}
+
+$("toNote").addEventListener("click",()=>{
+  const l=rows();frameE=l[l.length-1];
+  $("frame").textContent=`دواء (أ) · ${frameE.dom} · ${frameE.dir}`;
+  $("note").value="";$("idWarn").style.display="none";pick=null;patCard("idle");btns();go("s6");$("note").focus();
+});
+
+const ID_RE=/(\d[\d\s-]{8,}\d|[٠-٩][٠-٩\s-]{8,}[٠-٩]|\S+@\S+\.\S+)/;
+function btns(state){
+  const t=$("note").value.trim(),bad=ID_RE.test(t);
+  $("idWarn").style.display=bad?"block":"none";
+  $("addPat").disabled=!(t&&pick&&!bad);
+  $("newPat").disabled=!(t&&!bad&&state!=="load");
+  $("newPat").textContent=state==="fail"?"احفظ الملاحظة معلّقة":"افتح نمطًا جديدًا";
+}
+function patCard(state,p){
+  const c=$("patCard"),hd=`<span class="ail">اقتراح الذكاء الاصطناعي: النمط الأقرب في المعنى</span>`;
+  if(state==="idle")c.innerHTML=hd+`<p class="sm mut">اكتب ملاحظتك، ويُقترح النمط الأقرب من ملاحظات الأطباء في الإطار نفسه.</p>`;
+  if(state==="load")c.innerHTML=hd+`<p style="display:flex;gap:8px;align-items:center"><span class="dot"></span>يقارن الآن…</p>`;
+  if(state==="ok"){c.innerHTML=hd+`<p style="font-size:18px;line-height:30px"></p><p class="xs mut"></p><p class="xs mut">تشابه الوصف لا يعني تطابق الحالة. القرار لك.</p>`;
+    const ps=c.querySelectorAll("p");ps[0].textContent="«"+p.text+"»";ps[1].textContent=cases(p.n)+" · تجريبي"}
+  if(state==="none")c.innerHTML=hd+`<p>لا يوجد نمط قريب في هذا الإطار. يمكن فتح نمط جديد.</p>`;
+  if(state==="fail")c.innerHTML=`<span class="ail">تعذّر الاقتراح</span><p>تُحفظ الملاحظة معلّقة، ولا تظهر لغيرك حتى تُعرض عليك الأنماط وتقرر.</p>`;
+}
+async function suggestPat(text,cands){
+  if($("fail").checked||!sample)throw new Error("off");
+  const list=cands.map(p=>`${p.id}: ${p.text}`).join("\n");
+  const prompt=`أنت جزء من منصة «صوتهم». طبيب كتب وصفًا سريريًا بكلماته لتغيّر لاحظه. قارن وصفه بأوصاف الأنماط الموجودة في الإطار نفسه، واختر النمط الأقرب في المعنى فقط إن كان المعنى قريبًا فعلًا، حتى لو اختلفت الكلمات.
+لا تقرر أن الحالتين متطابقتان سريريًا، ولا تدمج الأنماط، ولا تقترح سببًا، ولا تعلّق على الدواء.
+الأنماط:
+${list}
+أجب بـ JSON فقط: {"id":"p1"} أو {"id":null} إن لم يكن أي نمط قريبًا في المعنى.
+وصف الطبيب: """${text.replace(/"""/g,"")}"""`;
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),15000);
+  try{const r=await sample(prompt,{modelTier:"quick",signal:ctl.signal});const m=(r.text||"").match(/\{[\s\S]*\}/);if(!m)throw new Error("parse");return JSON.parse(m[0]).id}
+  finally{clearTimeout(t)}
+}
+let deb;
+$("note").addEventListener("input",()=>{
+  pick=null;btns();clearTimeout(deb);
+  const text=$("note").value.trim();
+  if(!text){patCard("idle");return}
+  if(ID_RE.test(text)){patCard("idle");return}
+  deb=setTimeout(async()=>{
+    const seq=++noteSeq,cands=pats.filter(p=>p.dom===frameE.dom&&p.dir===frameE.dir);
+    if(!cands.length){patCard("none");btns();return}
+    patCard("load");btns("load");
+    try{const id=await suggestPat(text,cands);if(seq!==noteSeq)return;
+      pick=cands.find(p=>p.id===id)||null;pick?patCard("ok",pick):patCard("none");btns();
+    }catch(e){if(seq===noteSeq){patCard("fail");btns("fail")}}
+  },1100);
+});
+$("addPat").addEventListener("click",()=>{
+  if(!pick)return;pick.n+=1;savePats();
+  renderS7(pick.id);go("s7");toast(`أُضيفت ملاحظتك إلى نمط «${pick.text}» دون ما يكشف صاحبها. عدد الحالات: ${AR(pick.n)} · تجريبي.`);
+});
+$("newPat").addEventListener("click",()=>{
+  const text=$("note").value.trim();if(!text||ID_RE.test(text))return;
+  if($("newPat").textContent.includes("معلّقة")){go("s5");toast("حُفظت ملاحظتك معلّقة، ولا تظهر لغيرك حتى تقرر.");return}
+  const np={id:"p"+(pats.length+1)+"-"+Date.now(),dom:frameE.dom,dir:frameE.dir,text,n:1};pats.push(np);savePats();
+  renderS7(np.id);go("s7");toast("فُتح نمط جديد بملاحظتك، دون ما يكشف صاحبها · تجريبي.");
+});
+/* ===== الشاشة ٧: البحث باسم الدواء ===== */
+const NOT_SEEN=6;
+function renderS7(hl){
+  const q=$("drug").value.trim().replace(/[()\s]/g,""),r=$("res");
+  if(q!=="دواءأ"&&q!=="أ"){r.innerHTML=`<div class="card"><p></p><p class="xs mut">البيانات التجريبية فيها دواء واحد: دواء (أ).</p></div>`;r.querySelector("p").textContent=q?"لا توجد ملاحظات محفوظة لهذا الدواء.":"اكتب اسم الدواء للبحث.";return}
+  const tot=pats.reduce((a,p)=>a+p.n,0);
+  r.innerHTML=`<div class="cnts"><div class="cnt"><b>${AR(tot)}</b><span class="sm">${tot>10?"حالة":"حالات"} لوحظ فيها تغيّر</span></div><div class="cnt"><b>${AR(NOT_SEEN)}</b><span class="sm">حالات وُثّق أنه لم يُلاحظ فيها تغيّر</span></div></div>`
+    +`<div class="plist">`+pats.map(p=>`<div class="prow${p.id===hl?" new":""}"><span><span class="sm"></span><span class="xs mut"></span></span><span class="n"></span></div>`).join("")+`</div>`;
+  r.querySelectorAll(".prow").forEach((el,i)=>{const p=pats[i],sp=el.querySelectorAll("span span");sp[0].textContent=p.text;sp[1].textContent=p.dom+" · "+(p.dir==="تغيّر بلا اتجاه واضح"?"بلا اتجاه واضح":p.dir);el.querySelector(".n").textContent=cases(p.n)});
+}
+$("srch").addEventListener("submit",e=>{e.preventDefault();renderS7()});
+$("toSearch").addEventListener("click",()=>{$("drug").value="دواء (أ)";renderS7();go("s7")});
+$("reset").addEventListener("click",()=>{entries=[];pats=SEED.map(p=>({...p}));shown=0;code={issued:null,ev:"بدء دواء",linked:null,used:code.used};evPick="بدء دواء";try{localStorage.removeItem("sawtahum-entries");localStorage.removeItem("sawtahum-patterns")}catch(e){}saveCode();renderCode();go("s1");toast("رجعت البيانات التجريبية لحالتها الأولى.")});
+/* ===== رمز الرصد: إصدار (طبيب) وإدخال (مقدم رعاية) ===== */
+const EVS=["بدء دواء","زيادة جرعة","خفض جرعة","إيقاف دواء","استبدال دواء"],DEMO_CODE="A1B2C3";
+let code={issued:null,ev:"بدء دواء",linked:null,used:[]};
+try{Object.assign(code,JSON.parse(localStorage.getItem("sawtahum-code")||"{}"))}catch(e){}
+const saveCode=()=>{try{localStorage.setItem("sawtahum-code",JSON.stringify(code))}catch(e){}};
+let evPick="بدء دواء";
+function renderIssue(){
+  $("evs").innerHTML=EVS.map(v=>`<button type="button" class="chip" aria-pressed="${evPick===v}">${v}</button>`).join("");
+  $("evs").querySelectorAll(".chip").forEach((c,i)=>c.onclick=()=>{evPick=EVS[i];renderIssue()});
+  const b=$("issued");
+  if(code.issued){b.style.display="flex";b.innerHTML=`<span class="ail">رمز الرصد · تجريبي</span><div class="bigcode"></div><p class="sm"></p><p class="xs mut">صالح لاستعمال واحد ولمدة قصيرة. يُسلَّم لمقدم الرعاية في العيادة.</p>`;
+    b.querySelector(".bigcode").textContent=code.issued;b.querySelector("p").textContent="دواء (أ) · "+code.ev}
+  else b.style.display="none";
+  $("issue").textContent=code.issued?"أصدر رمزًا جديدًا":"أصدر الرمز";
+}
+$("issue").addEventListener("click",()=>{
+  const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let c="";for(let i=0;i<6;i++)c+=A[Math.floor(Math.random()*A.length)];
+  code.issued=c;code.ev=evPick;saveCode();renderIssue();
+});
+function renderCode(){
+  const c=$("codeCard");
+  if(code.linked){
+    c.innerHTML=`<span class="lab">رمز الرصد من الطبيب</span><div class="kv"><span>الرمز</span><span>مُدخَل · تجريبي</span></div><div class="kv"><span>الدواء</span><span>دواء (أ)</span></div><div class="kv"><span>الحدث الدوائي</span><span id="lkEv"></span></div><div class="kv"><span>موافقة الولي على ارتباط الطبيب</span><span>موجودة · تجريبي</span></div>`;
+    $("lkEv").textContent=code.linked.ev;$("startRec").disabled=false;
+  }else{
+    c.innerHTML=`<label class="lab" for="codeIn">رمز الرصد من الطبيب</label><p class="xs mut">يسلّمه الطبيب في العيادة عند وصف الدواء. للتجربة دون إصدار: ${DEMO_CODE}</p><input class="codein" id="codeIn" maxlength="6" autocomplete="off" autocapitalize="characters"><p class="xs" id="codeErr" style="color:#B42318;display:none"></p><button type="button" class="btn sec" id="codeOk">تأكيد الرمز</button>`;
+    $("startRec").disabled=true;
+    $("codeOk").onclick=()=>{
+      const v=$("codeIn").value.trim().toUpperCase(),err=$("codeErr");
+      const fail=m=>{err.textContent=m;err.style.display="block"};
+      if(!v)return fail("اكتب الرمز أولًا.");
+      if(code.used.includes(v))return fail("هذا الرمز استُعمل من قبل. يصلح الرمز لاستعمال واحد.");
+      if(v===code.issued){code.linked={ev:code.ev};code.used.push(v);code.issued=null}
+      else if(v===DEMO_CODE){code.linked={ev:"بدء دواء"}}
+      else return fail("الرمز غير صحيح. يمكن مراجعته مع الطبيب.");
+      saveCode();renderCode();toast("سُجّل الحدث الدوائي وفُتحت نافذة الرصد.");
+    };
+  }
+  $("evK").textContent=(code.linked?code.linked.ev:"بدء دواء")+" · دواء (أ)";
+}
+renderCode();
+$("navSearch").addEventListener("click",()=>{$("drug").value="دواء (أ)";renderS7();go("s7")});
+}
+</script>
+</body>
+</html>
